@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventApp | Iniciar sesión</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>EventApp</h1>
+      <a class="btn btn-ghost" href="register.html">Crear cuenta</a>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Inicia sesión</h2>
+        <p class="small">Usa tu cuenta para gestionar o inscribirte a eventos.</p>
+        <form id="loginForm" class="grid">
+          <input type="email" id="email" placeholder="Correo" required>
+          <input type="password" id="password" placeholder="Contraseña" required>
+          <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+        <p id="msg" class="small"></p>
+      </div>
+      <div class="card">
+        <h3>¿Primera vez?</h3>
+        <p class="small">Si eres administrador, el encargado puede habilitarte una cuenta.</p>
+        <a class="btn btn-ghost" href="index.html">Ver eventos públicos</a>
+      </div>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

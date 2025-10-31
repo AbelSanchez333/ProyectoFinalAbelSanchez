@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventApp | Registrarse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>EventApp</h1>
+      <a class="btn btn-ghost" href="login.html">Ya tengo cuenta</a>
+    </div>
+    <div class="card">
+      <h2>Crea tu cuenta (cliente)</h2>
+      <form id="regForm" class="grid">
+        <input type="text" id="name" placeholder="Nombre completo" required>
+        <input type="email" id="email" placeholder="Correo" required>
+        <input type="password" id="password" placeholder="Contraseña (mín. 6)" required>
+        <button class="btn btn-primary" type="submit">Registrarme</button>
+      </form>
+      <p id="msg" class="small"></p>
+    </div>
+  </div>
+  <script>
+  const form = document.getElementById('regForm');
+  const msg = document.getElementById('msg');
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    msg.textContent='';
+    const body = {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value
+    };
+    const res = await fetch('/api/auth/register', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if(res.ok){
+      msg.textContent = 'Registro exitoso. Ahora inicia sesión.';
+      setTimeout(()=> location.href='login.html', 1000);
+    }else{
+      msg.textContent = data.error || 'Error al registrar';
+    }
+  });
+  </script>
+</body>
+</html>

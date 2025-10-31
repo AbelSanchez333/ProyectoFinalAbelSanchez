@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventApp | Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Panel Admin</h1>
+      <div class="row">
+        <a class="btn btn-ghost" href="index.html">Ver público</a>
+        <button id="logoutBtn" class="btn btn-ghost">Salir</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Nuevo evento</h2>
+      <form id="newEvent" class="grid grid-2">
+  <label>Título
+    <input id="title" placeholder="Título" required>
+  </label>
+  <label>Fecha
+    <input id="eventDate" type="date" required>
+  </label>
+  <label>Hora inicio
+    <input id="startTime" type="time">
+  </label>
+  <label>Hora fin
+    <input id="endTime" type="time">
+  </label>
+  <label class="grid" style="grid-column:1 / -1">Ubicación
+    <input id="location" placeholder="Ubicación" required>
+  </label>
+  <label class="grid" style="grid-column:1 / -1">Descripción
+    <textarea id="description" placeholder="Descripción (opcional)"></textarea>
+  </label>
+  <label class="row" style="align-items:center">
+    <input type="checkbox" id="published" checked> Publicado
+  </label>
+  <button class="btn btn-primary" type="submit">Crear</button>
+</form>
+
+    </div>
+
+    <div class="card">
+      <h2>Eventos</h2>
+      <div id="list"></div>
+    </div>
+
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
